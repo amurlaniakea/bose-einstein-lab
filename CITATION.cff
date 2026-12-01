@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: "Si utilizas este laboratorio educativo, por favor cítalo como se muestra a continuación."
+authors:
+  - family-names: "Sordo Martínez"
+    given-names: "Pedro"
+    email: "amurlaniakea@gmail.com"
+title: "bose-einstein-lab"
+version: "0.1.0"
+date-released: 2026-12-02
+license: "AGPL-3.0-or-later"
+repository-code: "https://github.com"
+keywords:
+  - quantum-mechanics
+  - bose-einstein-condensation
