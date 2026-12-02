@@ -52,6 +52,14 @@ const i18n = {
 
 let currentLang = 'es';
 
+// Fraccion condensada (%) de un gas ideal de bosones en una trampa armonica 2D:
+// N0/N = 1 - (T/Tc)^2 para T < Tc, y 0 en caso contrario.
+function condensedFractionPercent(T, tc = TC) {
+    if (!(T < tc)) return 0;
+    const ratio = Math.max(T, 0) / tc;
+    return Math.floor((1 - Math.pow(ratio, 2)) * 100);
+}
+
 class QuantumParticle {
     constructor(w, h) {
         this.w = w;
@@ -125,11 +133,7 @@ class BoseEinsteinSimulation {
     }
 
     recalculateThermodynamics() {
-        if (this.temperature < TC) {
-            this.condensedFraction = Math.floor((1 - Math.pow(this.temperature / TC, 2)) * 100);
-        } else {
-            this.condensedFraction = 0;
-        }
+        this.condensedFraction = condensedFractionPercent(this.temperature, TC);
         this.particles.forEach(p => p.updatePhysics(this.temperature, this.condensedFraction));
     }
 
@@ -256,5 +260,5 @@ if (typeof window !== 'undefined') {
         frame();
     });
 } else {
-    module.exports = { QuantumParticle, QUANTUM_H, ATOMIC_MASS, TC };
+    module.exports = { QuantumParticle, QUANTUM_H, ATOMIC_MASS, BOLTZMANN_K, TC, condensedFractionPercent };
 }
