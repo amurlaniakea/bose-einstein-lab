@@ -35,3 +35,11 @@ test('index.html: cada id que rellena updateUIStrings existe', () => {
         'sumISM', 'txtISM', 'lblEq', 'eqNameDb', 'eqNameFr', 'eqNameSp', 'eqNoteSp', 'eqNameHm', 'eqNameCr', 'eqScope'];
     for (const id of ids) assert.match(html, new RegExp(`id="${id}"`), `falta id="${id}" en index.html`);
 });
+
+test('index.html: las ecuaciones van en MathML dentro de un <details> plegado', () => {
+    const html = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
+    assert.match(html, /<details id="panelEq">/, 'falta el plegable de ecuaciones');
+    assert.doesNotMatch(html, /<details id="panelEq" open/, 'el plegable debe empezar cerrado');
+    const mathCount = (html.match(/<math /g) || []).length;
+    assert.ok(mathCount >= 7, `se esperaban >= 7 fórmulas MathML, hay ${mathCount}`);
+});

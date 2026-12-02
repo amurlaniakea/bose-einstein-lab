@@ -38,11 +38,12 @@ SPDX-License-Identifier: AGPL-3.0-or-later
         .section-title { font-size: 0.9rem; color: #38bdf8; margin: 0 0 8px 0; text-transform: uppercase; letter-spacing: 1px; }
         .stats { display: flex; flex-direction: column; gap: 10px; font-size: 0.85rem; background: #111827; padding: 10px; border-radius: 4px; border: 1px solid #1e293b; }
         .stat-val { color: #22c55e; font-weight: bold; }
-        .eq-section { display: flex; flex-direction: column; gap: 8px; }
+        .eq-list { display: flex; flex-direction: column; gap: 8px; }
         .eq-box { background: #020617; border: 1px solid #334155; border-radius: 4px; padding: 8px 10px; }
         .eq-box.eq-ref { border-style: dashed; }
         .eq-name { font-size: 0.75rem; color: #94a3b8; margin-bottom: 4px; }
-        .eq-formula { display: block; color: #22c55e; font-size: 0.8rem; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; }
+        .eq-formula { color: #22c55e; overflow-x: auto; overflow-y: hidden; }
+        .eq-formula math { font-size: 1.05rem; margin: 2px 0; }
         .eq-note { font-size: 0.7rem; color: #64748b; margin-top: 4px; }
         .eq-scope { font-size: 0.75rem; color: #cbd5e1; border-left: 3px solid #38bdf8; padding: 4px 8px; line-height: 1.4; }
         footer { margin-top: 40px; border-top: 1px solid #1e293b; padding-top: 10px; text-align: center; font-size: 0.8rem; }
@@ -96,31 +97,35 @@ SPDX-License-Identifier: AGPL-3.0-or-later
                 <div class="panel-content" id="txtISM">Cargando...</div>
             </details>
 
-            <section class="eq-section" id="eqSection">
-                <div class="section-title" id="lblEq">📐 Ecuaciones de este laboratorio</div>
-                <div class="eq-scope" id="eqScope"></div>
-                <div class="eq-box">
-                    <div class="eq-name" id="eqNameDb">Longitud de onda de De Broglie</div>
-                    <code class="eq-formula">λ_dB = h / p = h / (m·v)</code>
+            <details id="panelEq">
+                <summary id="lblEq">📐 Ecuaciones de este laboratorio</summary>
+                <div class="eq-list">
+                    <div class="eq-box">
+                        <div class="eq-name" id="eqNameDb">Longitud de onda de De Broglie</div>
+                        <div class="eq-formula"><math display="block"><msub><mi>λ</mi><mi>dB</mi></msub><mo>=</mo><mfrac><mi>h</mi><mi>p</mi></mfrac><mo>=</mo><mfrac><mi>h</mi><mrow><mi>m</mi><mo>⋅</mo><mi>v</mi></mrow></mfrac></math></div>
+                    </div>
+                    <div class="eq-box">
+                        <div class="eq-name" id="eqNameFr">Fracción condensada (gas ideal, trampa armónica 2D)</div>
+                        <div class="eq-formula"><math display="block"><mfrac><msub><mi>N</mi><mn>0</mn></msub><mi>N</mi></mfrac><mo>=</mo><mn>1</mn><mo>−</mo><msup><mrow><mo>(</mo><mfrac><mi>T</mi><msub><mi>T</mi><mi>c</mi></msub></mfrac><mo>)</mo></mrow><mn>2</mn></msup></math></div>
+                        <div class="eq-note">T &lt; T<sub>c</sub></div>
+                    </div>
+                    <div class="eq-box">
+                        <div class="eq-name" id="eqNameSp">Velocidades térmicas 2D (Maxwell-Boltzmann)</div>
+                        <div class="eq-formula"><math display="block"><mi>f</mi><mo stretchy="false">(</mo><mi>v</mi><mo stretchy="false">)</mo><mo>=</mo><mfrac><mi>v</mi><msup><mi>σ</mi><mn>2</mn></msup></mfrac><mspace width="0.2em"/><mi>exp</mi><mo>⁡</mo><mrow><mo>(</mo><mo>−</mo><mfrac><msup><mi>v</mi><mn>2</mn></msup><mrow><mn>2</mn><msup><mi>σ</mi><mn>2</mn></msup></mrow></mfrac><mo>)</mo></mrow></math><math display="block"><mi>σ</mi><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><msqrt><mfrac><mrow><msub><mi>k</mi><mi>B</mi></msub><mi>T</mi></mrow><mi>m</mi></mfrac></msqrt></math></div>
+                        <div class="eq-note" id="eqNoteSp">(el factor 0.5 es un escalado del modelo)</div>
+                    </div>
+                    <div class="eq-box">
+                        <div class="eq-name" id="eqNameHm">Confinamiento armónico</div>
+                        <div class="eq-formula"><math display="block"><mi>V</mi><mo stretchy="false">(</mo><mi>r</mi><mo stretchy="false">)</mo><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mi>k</mi><msup><mi>r</mi><mn>2</mn></msup><mo>⇒</mo><mover><mi>F</mi><mo>→</mo></mover><mo>=</mo><mo>−</mo><mi>k</mi><mover><mi>r</mi><mo>→</mo></mover></math></div>
+                        <div class="eq-note">k = 0.008</div>
+                    </div>
+                    <div class="eq-box eq-ref">
+                        <div class="eq-name" id="eqNameCr">Criterio de condensación (referencia, no se calcula aquí)</div>
+                        <div class="eq-formula"><math display="block"><mi>n</mi><msubsup><mi>λ</mi><mi>T</mi><mn>3</mn></msubsup><mo>≥</mo><mn>2.612</mn></math><math display="block"><msub><mi>λ</mi><mi>T</mi></msub><mo>=</mo><mfrac><mi>h</mi><msqrt><mrow><mn>2</mn><mi>π</mi><mi>m</mi><msub><mi>k</mi><mi>B</mi></msub><mi>T</mi></mrow></msqrt></mfrac></math></div>
+                    </div>
                 </div>
-                <div class="eq-box">
-                    <div class="eq-name" id="eqNameFr">Fracción condensada (gas ideal, trampa armónica 2D)</div>
-                    <code class="eq-formula">N₀/N = 1 − (T/Tc)²   (T &lt; Tc)</code>
-                </div>
-                <div class="eq-box">
-                    <div class="eq-name" id="eqNameSp">Velocidades térmicas 2D (Maxwell-Boltzmann)</div>
-                    <code class="eq-formula">f(v) = (v/σ²)·exp(−v²/2σ²)<br>σ = 0.5·√(k_B·T/m)</code>
-                    <div class="eq-note" id="eqNoteSp">(el factor 0.5 es un escalado del modelo)</div>
-                </div>
-                <div class="eq-box">
-                    <div class="eq-name" id="eqNameHm">Confinamiento armónico</div>
-                    <code class="eq-formula">V(r) = ½·k·r²  →  F = −k·r<br>k = 0.008</code>
-                </div>
-                <div class="eq-box eq-ref">
-                    <div class="eq-name" id="eqNameCr">Criterio de condensación (referencia, no se calcula aquí)</div>
-                    <code class="eq-formula">n·λ_T³ ≥ 2.612<br>λ_T = h / √(2π·m·k_B·T)</code>
-                </div>
-            </section>
+            </details>
+            <div class="eq-scope" id="eqScope"></div>
         </aside>
         
         <main class="main-content">
