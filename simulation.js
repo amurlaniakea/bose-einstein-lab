@@ -16,7 +16,11 @@ const i18n = {
         condensedFraction: "Fracción Condensada:",
         distTitle: "Distribución de Velocidades f(v)",
         vClassic: "1. Vista Macroscópica Clásica (Nubes de De Broglie)",
-        vAnalysis: "2. Análisis Cuántico Avanzado (Segregación de Fase y Momentos)"
+        vAnalysis: "2. Análisis Cuántico Avanzado (Segregación de Fase y Momentos)",
+        sumData: "📊 Panel de Datos",
+        sumTheory: "🔬 Explicaciones",
+        txtData: "• Masa Atómica: 1.0 u\n• Temp. Crítica (Tc): 150 K\n• Estado de Agregación:\n  T > Tc -> Gas Térmico Clásico\n  T <= Tc -> Condensado Cuántico\n• Potencial de Confinamiento:\n  Pozo Armónico V(r) = 1/2 k r²",
+        txtTheory: "A altas temperaturas, los átomos se mueven como esferas clásicas. Al enfriarse, su naturaleza ondulatoria emerge: la longitud de onda de De Broglie (λ_dB = h/p) se expande.\n\nAl cruzar los 150 K, las funciones de onda individuales se solapan macroscópicamente, perdiendo su identidad e interfiriendo constructivamente en un único estado cuántico global (Superátomo)."
     },
     en: {
         title: "Bose-Einstein Condensation Lab",
@@ -25,7 +29,11 @@ const i18n = {
         condensedFraction: "Condensed Fraction:",
         distTitle: "Velocity Distribution f(v)",
         vClassic: "1. Classical Macroscopic View (De Broglie Clouds)",
-        vAnalysis: "2. Advanced Quantum Analysis (Phase Segregation & Momenta)"
+        vAnalysis: "2. Advanced Quantum Analysis (Phase Segregation & Momenta)",
+        sumData: "📊 Data Panel",
+        sumTheory: "🔬 Explanations",
+        txtData: "• Atomic Mass: 1.0 u\n• Critical Temp. (Tc): 150 K\n• Aggregation State:\n  T > Tc -> Classical Thermal Gas\n  T <= Tc -> Quantum Condensate\n• Confinement Potential:\n  Harmonic Well V(r) = 1/2 k r²",
+        txtTheory: "At high temperatures, atoms behave as classical spheres. As the system cools, their wave nature emerges: the De Broglie wavelength (λ_dB = h/p) expands.\n\nBelow 150 K, individual wavefunctions overlap macroscopically, losing identity and constructively interfering into a single coherent quantum state (Superatom)."
     },
     fr: {
         title: "Lab de Condensation de Bose-Einstein",
@@ -34,7 +42,11 @@ const i18n = {
         condensedFraction: "Fraction Condensée:",
         distTitle: "Distribution de Vitesses f(v)",
         vClassic: "1. Vue Macroscopique Classique (Nuages de De Broglie)",
-        vAnalysis: "2. Analyse Quantique Avancée (Ségrégation de Phase et Moments)"
+        vAnalysis: "2. Analyse Quantique Avancée (Ségrégation de Phase et Moments)",
+        sumData: "📊 Panneau de Données",
+        sumTheory: "🔬 Explications",
+        txtData: "• Masse Atomique: 1.0 u\n• Temp. Critique (Tc): 150 K\n• État d'Agrégation:\n  T > Tc -> Gaz Thermique Classique\n  T <= Tc -> Condensat Quantique\n• Potentiel de Confinement:\n  Puits Harmonique V(r) = 1/2 k r²",
+        txtTheory: "À haute température, les atomes agissent comme des sphères classiques. En refroidissant, leur nature ondulatoire émerge: la longueur d'onde de De Broglie (λ_dB = h/p) s'étend.\n\nSous 150 K, les fonctions d'onde se chevauchent, interférant constructivement en un seul état quantique global (Superatome)."
     }
 };
 
@@ -127,7 +139,6 @@ class BoseEinsteinSimulation {
     }
 
     step() {
-        // 1. Renderizar Vista Macroscópica Clásica Original (Aditiva)
         this.ctx.fillStyle = 'rgba(2, 6, 23, 0.25)';
         this.ctx.fillRect(0, 0, this.width, this.height);
 
@@ -145,7 +156,6 @@ class BoseEinsteinSimulation {
             this.ctx.fillRect(p.x - 1, p.y - 1, 2, 2);
         });
 
-        // 2. Renderizar Nueva Vista de Segregación Cuántica
         if (this.mCtx) {
             const mw = this.macroCanvas.width;
             const mh = this.macroCanvas.height;
@@ -171,11 +181,8 @@ class BoseEinsteinSimulation {
         }
 
         const avgLambda = totalLambda / this.numParticles;
-        const lblLambda = document.getElementById('statLambda');
-        const lblFraction = document.getElementById('statFraction');
-        if (lblLambda) lblLambda.textContent = avgLambda.toFixed(2);
-        if (lblFraction) lblFraction.textContent = this.condensedFraction;
-
+        document.getElementById('statLambda').textContent = avgLambda.toFixed(2);
+        document.getElementById('statFraction').textContent = this.condensedFraction;
         this.renderVelocityChart();
     }
 
@@ -219,6 +226,10 @@ function updateUIStrings() {
     document.getElementById('mainTitle').textContent = strings.title;
     document.getElementById('lblViewClassic').textContent = strings.vClassic;
     document.getElementById('lblViewAnalysis').textContent = strings.vAnalysis;
+    document.getElementById('sumData').textContent = strings.sumData;
+    document.getElementById('sumTheory').textContent = strings.sumTheory;
+    document.getElementById('txtData').textContent = strings.txtData;
+    document.getElementById('txtTheory').textContent = strings.txtTheory;
     const tempVal = document.getElementById('tempVal')?.textContent || '300';
     document.getElementById('lblTemp').innerHTML = `${strings.tempLabel} <span id="tempVal">${tempVal}</span> K`;
     document.getElementById('lblStatLambda').innerHTML = `${strings.avgLambda} <span id="statLambda" class="stat-val">0.00</span> nm`;

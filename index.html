@@ -20,12 +20,17 @@ SPDX-License-Identifier: AGPL-3.0-or-later
         select:focus { border-color: #22c55e; outline: none; }
         
         .layout-container { display: flex; gap: 20px; align-items: flex-start; }
-        .sidebar { width: 240px; flex-shrink: 0; background: #1e293b; padding: 15px; border-radius: 4px; display: flex; flex-direction: column; gap: 20px; }
+        .sidebar { width: 280px; flex-shrink: 0; background: #1e293b; padding: 15px; border-radius: 4px; display: flex; flex-direction: column; gap: 15px; max-height: 85vh; overflow-y: auto; }
         .main-content { flex-grow: 1; display: flex; flex-direction: column; }
         
         .control-group { display: flex; flex-direction: column; gap: 8px; }
         label { font-size: 0.85rem; color: #94a3b8; }
         input[type="range"] { width: 100%; accent-color: #22c55e; margin: 5px 0; }
+        
+        details { background: #020617; border: 1px solid #334155; border-radius: 4px; padding: 5px 10px; font-size: 0.8rem; }
+        summary { font-weight: bold; cursor: pointer; color: #38bdf8; outline: none; padding: 5px 0; }
+        details[open] summary { border-bottom: 1px solid #1e293b; margin-bottom: 8px; padding-bottom: 5px; }
+        .panel-content { color: #cbd5e1; line-height: 1.4; text-align: justify; white-space: pre-line; }
         
         .canvas-container { display: flex; justify-content: center; background: #020617; border: 1px solid #1e293b; border-radius: 4px; padding: 15px; margin-bottom: 20px; }
         .analysis-container { display: flex; gap: 20px; justify-content: center; background: #020617; border: 1px solid #1e293b; border-radius: 4px; padding: 15px; align-items: center; }
@@ -60,6 +65,16 @@ SPDX-License-Identifier: AGPL-3.0-or-later
                 <div id="lblStatLambda">λ_dB Promedio: <span id="statLambda" class="stat-val">0.00</span> nm</div>
                 <div id="lblStatFraction">Fracción Condensada: <span id="statFraction" class="stat-val">0</span> %</div>
             </div>
+            
+            <details id="panelData">
+                <summary id="sumData">📊 Panel de Datos</summary>
+                <div class="panel-content" id="txtData">Cargando datos...</div>
+            </details>
+            
+            <details id="panelTheory">
+                <summary id="sumTheory">🔬 Explicaciones</summary>
+                <div class="panel-content" id="txtTheory">Cargando teoría...</div>
+            </details>
         </aside>
         
         <main class="main-content">
