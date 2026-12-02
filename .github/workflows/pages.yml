@@ -2,10 +2,14 @@ name: CI & Pages
 on:
   push:
     branches: [ main ]
+  workflow_dispatch:
 permissions:
   contents: read
   pages: write
   id-token: write
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
 jobs:
   test:
     runs-on: ubuntu-latest
@@ -28,3 +32,4 @@ jobs:
       - uses: actions/upload-pages-artifact@v3
         with:
           path: '.'
+      - uses: actions/deploy-pages@v4
