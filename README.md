@@ -52,9 +52,7 @@ Para transformar este entorno de simulación lineal en un laboratorio de física
 
 1. **Ecuación de Gross-Pitaevskii (Campos Medios):** Resolver en tiempo real mediante diferencias finitas (esquema Crank-Nicolson o Split-Step Fourier) la ecuación de Schrödinger no lineal para el parámetro de orden del condensado:
 
-   $$
-   i\hbar \frac{\partial \psi}{\partial t} = \left( -\frac{\hbar^2}{2m}\nabla^2 + V_{ext}(r) + g|\psi|^2 \right)\psi
-   $$
+   $i\hbar \frac{\partial \psi}{\partial t} = \left( -\frac{\hbar^2}{2m}\nabla^2 + V_{ext}(r) + g|\psi|^2 \right)\psi$
 
 2. **Vórtices Cuantizados Reales (Superfluidez):** Simular la respuesta del fluido cuántico al ser perturbado por el usuario, rompiendo la densidad macroscópica de forma discreta para albergar remolinos perfectos de circulación cuantizada: $\oint \vec{v} \cdot d\vec{l} = n \, h/m$.
 3. **Interferencia Cuántica de Ondas:** Permitir el apagado de la trampa armónica para visualizar la expansión libre del gas y los patrones de interferencia de franjas de densidad resultantes de la colisión de dos condensados.
