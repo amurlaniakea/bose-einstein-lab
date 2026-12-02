@@ -17,9 +17,19 @@ const i18n = {
         distTitle: "Distribución de Velocidades f(v)",
         vClassic: "1. Vista Macroscópica Clásica (Nubes de De Broglie)",
         vAnalysis: "2. Análisis Cuántico Avanzado (Segregación de Fase y Momentos)",
+        sumISM: "🌌 Espacio interestelar vs BEC",
+        txtISM: "El espacio no es «muy frío» en todas partes: el medio interestelar tiene fases desde ~10 K hasta ~10⁶ K, y ninguna alcanza condiciones de BEC.\n\n• Fondo cósmico de microondas: 2.7 K\n• Nubes moleculares frías: ~10 K, ~10⁴ átomos/cm³ (valores típicos)\n• Nube Interestelar Local (donde está el Sol): ~7000 K, ~0.3 átomos/cm³\n• Burbuja Local: ~10⁶ K, ~0.01 átomos/cm³ (modelo clásico; su temperatura se sigue debatiendo). Gas calentado por ondas de choque de supernovas antiguas.\n\nEl gas de la Burbuja Local está caliente, pero es tan tenue que apenas transfiere calor: temperatura y calor no son lo mismo.\n\nEl hidrógeno molecular (H₂) no es un condensado ni se forma por efecto BEC: se forma sobre la superficie de granos de polvo cósmico, porque la reacción H + H en fase gaseosa es muy poco eficiente.\n\n¿Qué exige un BEC? No basta con ser frío ni con ser denso: la densidad en el espacio de fases n·λ_T³ debe superar 2.612. Los primeros BEC de laboratorio (Rb-87, 1995) aparecieron hacia 170 nK y ~2.5×10¹² átomos/cm³: un gas mucho más tenue que el aire, pero ultrafrío.\n\nEn una nube molecular fría (H₂, 10 K, 10⁴ cm⁻³) resulta n·λ_T³ ≈ 10⁻¹⁸ (estimación): unos 19 órdenes de magnitud por debajo del umbral.",
+        eqTitle: "📐 Ecuaciones de este laboratorio",
+        eqDeBroglie: "Longitud de onda de De Broglie",
+        eqFraction: "Fracción condensada (gas ideal, trampa armónica 2D)",
+        eqSpeed: "Velocidades térmicas 2D (Maxwell-Boltzmann)",
+        eqSpeedNote: "(el factor 0.5 es un escalado del modelo)",
+        eqHarmonic: "Confinamiento armónico",
+        eqCriterion: "Criterio de condensación (referencia, no se calcula aquí)",
+        eqScope: "La ecuación de Gross-Pitaevskii y los vórtices cuantizados (circulación = n·h/m) no se usan en este laboratorio: estarán en su repositorio gemelo (en preparación).",
         sumData: "📊 Panel de Datos",
         sumTheory: "🔬 Explicaciones",
-        txtData: "• Masa Atómica: 1.0 u\n• Temp. Crítica (Tc): 150 K\n• Estado de Agregación:\n  T > Tc -> Gas Térmico Clásico\n  T <= Tc -> Condensado Cuántico\n• Potencial de Confinamiento:\n  Pozo Armónico V(r) = 1/2 k r²",
+        txtData: "• Masa Atómica: 1.0 u\n• Temp. Crítica (Tc): 150 K\n• Estado de Agregación:\n  T > Tc -> Gas Térmico Clásico\n  T <= Tc -> Condensado Cuántico\n• Potencial de Confinamiento:\n  Pozo Armónico V(r) = 1/2 k r²\n• Unidades del modelo (no un átomo real):\n  h = 6.626, m = k_B = 1",
         txtTheory: "A altas temperaturas, los átomos se mueven como esferas clásicas. Al enfriarse, su naturaleza ondulatoria emerge: la longitud de onda de De Broglie (λ_dB = h/p) se expande.\n\nAl cruzar los 150 K, las funciones de onda individuales se solapan macroscópicamente, perdiendo su identidad y ocupando macroscópicamente un único estado cuántico global (Superátomo)."
     },
     en: {
@@ -30,9 +40,19 @@ const i18n = {
         distTitle: "Velocity Distribution f(v)",
         vClassic: "1. Classical Macroscopic View (De Broglie Clouds)",
         vAnalysis: "2. Advanced Quantum Analysis (Phase Segregation & Momenta)",
+        sumISM: "🌌 Interstellar Space vs BEC",
+        txtISM: "Space is not “very cold” everywhere: the interstellar medium has phases from ~10 K up to ~10⁶ K, and none reaches BEC conditions.\n\n• Cosmic microwave background: 2.7 K\n• Cold molecular clouds: ~10 K, ~10⁴ atoms/cm³ (typical values)\n• Local Interstellar Cloud (where the Sun is): ~7000 K, ~0.3 atoms/cm³\n• Local Bubble: ~10⁶ K, ~0.01 atoms/cm³ (classical model; its temperature is still debated). Gas heated by shock waves from old supernovae.\n\nThe Local Bubble gas is hot, but so tenuous that it barely transfers heat: temperature and heat are not the same thing.\n\nMolecular hydrogen (H₂) is not a condensate and does not form through a BEC effect: it forms on the surface of cosmic dust grains, because gas-phase H + H is very inefficient.\n\nWhat does a BEC require? Being cold or dense is not enough: the phase-space density n·λ_T³ must exceed 2.612. The first laboratory BECs (Rb-87, 1995) appeared near 170 nK and ~2.5×10¹² atoms/cm³: a gas far thinner than air, but ultracold.\n\nIn a cold molecular cloud (H₂, 10 K, 10⁴ cm⁻³), n·λ_T³ ≈ 10⁻¹⁸ (estimate): about 19 orders of magnitude below the threshold.",
+        eqTitle: "📐 Equations in this lab",
+        eqDeBroglie: "De Broglie wavelength",
+        eqFraction: "Condensed fraction (ideal gas, 2D harmonic trap)",
+        eqSpeed: "2D thermal speeds (Maxwell-Boltzmann)",
+        eqSpeedNote: "(the 0.5 factor is a model scaling)",
+        eqHarmonic: "Harmonic confinement",
+        eqCriterion: "Condensation criterion (reference, not computed here)",
+        eqScope: "The Gross-Pitaevskii equation and quantized vortices (circulation = n·h/m) are not used in this lab: they will live in its twin repository (in preparation).",
         sumData: "📊 Data Panel",
         sumTheory: "🔬 Explanations",
-        txtData: "• Atomic Mass: 1.0 u\n• Critical Temp. (Tc): 150 K\n• Aggregation State:\n  T > Tc -> Classical Thermal Gas\n  T <= Tc -> Quantum Condensate\n• Confinement Potential:\n  Harmonic Well V(r) = 1/2 k r²",
+        txtData: "• Atomic Mass: 1.0 u\n• Critical Temp. (Tc): 150 K\n• Aggregation State:\n  T > Tc -> Classical Thermal Gas\n  T <= Tc -> Quantum Condensate\n• Confinement Potential:\n  Harmonic Well V(r) = 1/2 k r²\n• Model units (not a real atom):\n  h = 6.626, m = k_B = 1",
         txtTheory: "At high temperatures, atoms behave as classical spheres. As the system cools, their wave nature emerges: the De Broglie wavelength (λ_dB = h/p) expands.\n\nBelow 150 K, individual wavefunctions overlap macroscopically, losing identity and macroscopically occupying a single global quantum state (Superatom)."
     },
     fr: {
@@ -43,9 +63,19 @@ const i18n = {
         distTitle: "Distribution de Vitesses f(v)",
         vClassic: "1. Vue Macroscopique Classique (Nuages de De Broglie)",
         vAnalysis: "2. Analyse Quantique Avancée (Ségrégation de Phase et Moments)",
+        sumISM: "🌌 Espace interstellaire vs BEC",
+        txtISM: "L'espace n'est pas « très froid » partout : le milieu interstellaire présente des phases de ~10 K à ~10⁶ K, et aucune n'atteint les conditions d'un BEC.\n\n• Fond diffus cosmologique : 2.7 K\n• Nuages moléculaires froids : ~10 K, ~10⁴ atomes/cm³ (valeurs typiques)\n• Nuage Interstellaire Local (où se trouve le Soleil) : ~7000 K, ~0.3 atome/cm³\n• Bulle Locale : ~10⁶ K, ~0.01 atome/cm³ (modèle classique ; sa température est encore débattue). Gaz chauffé par les ondes de choc d'anciennes supernovae.\n\nLe gaz de la Bulle Locale est chaud, mais si ténu qu'il transfère à peine de chaleur : température et chaleur ne sont pas la même chose.\n\nL'hydrogène moléculaire (H₂) n'est pas un condensat et ne se forme pas par effet BEC : il se forme à la surface de grains de poussière cosmique, car la réaction H + H en phase gazeuse est très peu efficace.\n\nQue faut-il pour un BEC ? Être froid ou dense ne suffit pas : la densité dans l'espace des phases n·λ_T³ doit dépasser 2.612. Les premiers BEC de laboratoire (Rb-87, 1995) sont apparus vers 170 nK et ~2.5×10¹² atomes/cm³ : un gaz bien plus ténu que l'air, mais ultrafroid.\n\nDans un nuage moléculaire froid (H₂, 10 K, 10⁴ cm⁻³), n·λ_T³ ≈ 10⁻¹⁸ (estimation) : environ 19 ordres de grandeur sous le seuil.",
+        eqTitle: "📐 Équations de ce laboratoire",
+        eqDeBroglie: "Longueur d'onde de De Broglie",
+        eqFraction: "Fraction condensée (gaz parfait, piège harmonique 2D)",
+        eqSpeed: "Vitesses thermiques 2D (Maxwell-Boltzmann)",
+        eqSpeedNote: "(le facteur 0.5 est une mise à l'échelle du modèle)",
+        eqHarmonic: "Confinement harmonique",
+        eqCriterion: "Critère de condensation (référence, non calculé ici)",
+        eqScope: "L'équation de Gross-Pitaevskii et les tourbillons quantifiés (circulation = n·h/m) ne sont pas utilisés dans ce laboratoire : ils seront dans son dépôt jumeau (en préparation).",
         sumData: "📊 Panneau de Données",
         sumTheory: "🔬 Explications",
-        txtData: "• Masse Atomique: 1.0 u\n• Temp. Critique (Tc): 150 K\n• État d'Agrégation:\n  T > Tc -> Gaz Thermique Classique\n  T <= Tc -> Condensat Quantique\n• Potentiel de Confinement:\n  Puits Harmonique V(r) = 1/2 k r²",
+        txtData: "• Masse Atomique: 1.0 u\n• Temp. Critique (Tc): 150 K\n• État d'Agrégation:\n  T > Tc -> Gaz Thermique Classique\n  T <= Tc -> Condensat Quantique\n• Potentiel de Confinement:\n  Puits Harmonique V(r) = 1/2 k r²\n• Unités du modèle (pas un atome réel) :\n  h = 6.626, m = k_B = 1",
         txtTheory: "À haute température, les atomes agissent comme des sphères classiques. En refroidissant, leur nature ondulatoire émerge: la longueur d'onde de De Broglie (λ_dB = h/p) s'étend.\n\nSous 150 K, les fonctions d'onde se chevauchent, perdant leur identité et occupant de façon macroscopique un seul état quantique global (Superatome)."
     }
 };
@@ -251,6 +281,15 @@ function updateUIStrings() {
     document.getElementById('sumTheory').textContent = strings.sumTheory;
     document.getElementById('txtData').textContent = strings.txtData;
     document.getElementById('txtTheory').textContent = strings.txtTheory;
+    const extraText = {
+        sumISM: 'sumISM', txtISM: 'txtISM', lblEq: 'eqTitle', eqNameDb: 'eqDeBroglie',
+        eqNameFr: 'eqFraction', eqNameSp: 'eqSpeed', eqNoteSp: 'eqSpeedNote',
+        eqNameHm: 'eqHarmonic', eqNameCr: 'eqCriterion', eqScope: 'eqScope'
+    };
+    Object.keys(extraText).forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = strings[extraText[id]];
+    });
     const tempVal = document.getElementById('tempVal')?.textContent || '300';
     document.getElementById('lblTemp').innerHTML = `${strings.tempLabel} <span id="tempVal">${tempVal}</span> K`;
     document.getElementById('lblStatLambda').innerHTML = `${strings.avgLambda} <span id="statLambda" class="stat-val">0.00</span> nm`;
@@ -284,5 +323,5 @@ if (typeof window !== 'undefined') {
         requestAnimationFrame(frame);
     });
 } else {
-    module.exports = { QuantumParticle, QUANTUM_H, ATOMIC_MASS, BOLTZMANN_K, TC, condensedFractionPercent, createFixedStepper };
+    module.exports = { i18n, QuantumParticle, QUANTUM_H, ATOMIC_MASS, BOLTZMANN_K, TC, condensedFractionPercent, createFixedStepper };
 }

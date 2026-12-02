@@ -30,7 +30,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
         details { background: #020617; border: 1px solid #334155; border-radius: 4px; padding: 5px 10px; font-size: 0.8rem; }
         summary { font-weight: bold; cursor: pointer; color: #38bdf8; outline: none; padding: 5px 0; }
         details[open] summary { border-bottom: 1px solid #1e293b; margin-bottom: 8px; padding-bottom: 5px; }
-        .panel-content { color: #cbd5e1; line-height: 1.4; text-align: justify; white-space: pre-line; }
+        .panel-content { color: #cbd5e1; line-height: 1.4; text-align: left; white-space: pre-line; }
         
         .canvas-container { display: flex; justify-content: center; background: #020617; border: 1px solid #1e293b; border-radius: 4px; padding: 15px; margin-bottom: 20px; }
         .analysis-container { display: flex; gap: 20px; justify-content: center; background: #020617; border: 1px solid #1e293b; border-radius: 4px; padding: 15px; align-items: center; }
@@ -38,6 +38,13 @@ SPDX-License-Identifier: AGPL-3.0-or-later
         .section-title { font-size: 0.9rem; color: #38bdf8; margin: 0 0 8px 0; text-transform: uppercase; letter-spacing: 1px; }
         .stats { display: flex; flex-direction: column; gap: 10px; font-size: 0.85rem; background: #111827; padding: 10px; border-radius: 4px; border: 1px solid #1e293b; }
         .stat-val { color: #22c55e; font-weight: bold; }
+        .eq-section { display: flex; flex-direction: column; gap: 8px; }
+        .eq-box { background: #020617; border: 1px solid #334155; border-radius: 4px; padding: 8px 10px; }
+        .eq-box.eq-ref { border-style: dashed; }
+        .eq-name { font-size: 0.75rem; color: #94a3b8; margin-bottom: 4px; }
+        .eq-formula { display: block; color: #22c55e; font-size: 0.8rem; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; }
+        .eq-note { font-size: 0.7rem; color: #64748b; margin-top: 4px; }
+        .eq-scope { font-size: 0.75rem; color: #cbd5e1; border-left: 3px solid #38bdf8; padding: 4px 8px; line-height: 1.4; }
         footer { margin-top: 40px; border-top: 1px solid #1e293b; padding-top: 10px; text-align: center; font-size: 0.8rem; }
         @media (max-width: 900px) {
             body { padding: 12px; }
@@ -83,6 +90,37 @@ SPDX-License-Identifier: AGPL-3.0-or-later
                 <summary id="sumTheory">🔬 Explicaciones</summary>
                 <div class="panel-content" id="txtTheory">Cargando teoría...</div>
             </details>
+
+            <details id="panelISM">
+                <summary id="sumISM">🌌 Espacio interestelar vs BEC</summary>
+                <div class="panel-content" id="txtISM">Cargando...</div>
+            </details>
+
+            <section class="eq-section" id="eqSection">
+                <div class="section-title" id="lblEq">📐 Ecuaciones de este laboratorio</div>
+                <div class="eq-scope" id="eqScope"></div>
+                <div class="eq-box">
+                    <div class="eq-name" id="eqNameDb">Longitud de onda de De Broglie</div>
+                    <code class="eq-formula">λ_dB = h / p = h / (m·v)</code>
+                </div>
+                <div class="eq-box">
+                    <div class="eq-name" id="eqNameFr">Fracción condensada (gas ideal, trampa armónica 2D)</div>
+                    <code class="eq-formula">N₀/N = 1 − (T/Tc)²   (T &lt; Tc)</code>
+                </div>
+                <div class="eq-box">
+                    <div class="eq-name" id="eqNameSp">Velocidades térmicas 2D (Maxwell-Boltzmann)</div>
+                    <code class="eq-formula">f(v) = (v/σ²)·exp(−v²/2σ²)<br>σ = 0.5·√(k_B·T/m)</code>
+                    <div class="eq-note" id="eqNoteSp">(el factor 0.5 es un escalado del modelo)</div>
+                </div>
+                <div class="eq-box">
+                    <div class="eq-name" id="eqNameHm">Confinamiento armónico</div>
+                    <code class="eq-formula">V(r) = ½·k·r²  →  F = −k·r<br>k = 0.008</code>
+                </div>
+                <div class="eq-box eq-ref">
+                    <div class="eq-name" id="eqNameCr">Criterio de condensación (referencia, no se calcula aquí)</div>
+                    <code class="eq-formula">n·λ_T³ ≥ 2.612<br>λ_T = h / √(2π·m·k_B·T)</code>
+                </div>
+            </section>
         </aside>
         
         <main class="main-content">
