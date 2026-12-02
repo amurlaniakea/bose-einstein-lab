@@ -1,5 +1,7 @@
 # bose-einstein-lab ❄️
 
+[![DOI](https://zenodo.org)](https://doi.org)
+
 > «Tecnósfera al servicio de la Biósfera.» — «La Paz Es El Camino.»
 
 Laboratorio educativo e interactivo diseñado para visualizar la transición de fase cuántica de un gas de bosones hacia un Condensado de Bose-Einstein (BEC) utilizando paquetes de onda de De Broglie, desarrollado con cero dependencias externas (0-deps).

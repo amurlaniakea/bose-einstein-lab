@@ -5,6 +5,7 @@ authors:
     given-names: "Pedro"
     email: "amurlaniakea@gmail.com"
 title: "bose-einstein-lab"
+doi: "10.5281/zenodo.24734682"
 version: "0.1.0"
 date-released: 2026-12-02
 license: "AGPL-3.0-or-later"
