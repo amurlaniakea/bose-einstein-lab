@@ -20,7 +20,7 @@ const i18n = {
         sumData: "📊 Panel de Datos",
         sumTheory: "🔬 Explicaciones",
         txtData: "• Masa Atómica: 1.0 u\n• Temp. Crítica (Tc): 150 K\n• Estado de Agregación:\n  T > Tc -> Gas Térmico Clásico\n  T <= Tc -> Condensado Cuántico\n• Potencial de Confinamiento:\n  Pozo Armónico V(r) = 1/2 k r²",
-        txtTheory: "A altas temperaturas, los átomos se mueven como esferas clásicas. Al enfriarse, su naturaleza ondulatoria emerge: la longitud de onda de De Broglie (λ_dB = h/p) se expande.\n\nAl cruzar los 150 K, las funciones de onda individuales se solapan macroscópicamente, perdiendo su identidad e interfiriendo constructivamente en un único estado cuántico global (Superátomo)."
+        txtTheory: "A altas temperaturas, los átomos se mueven como esferas clásicas. Al enfriarse, su naturaleza ondulatoria emerge: la longitud de onda de De Broglie (λ_dB = h/p) se expande.\n\nAl cruzar los 150 K, las funciones de onda individuales se solapan macroscópicamente, perdiendo su identidad y ocupando macroscópicamente un único estado cuántico global (Superátomo)."
     },
     en: {
         title: "Bose-Einstein Condensation Lab",
@@ -33,7 +33,7 @@ const i18n = {
         sumData: "📊 Data Panel",
         sumTheory: "🔬 Explanations",
         txtData: "• Atomic Mass: 1.0 u\n• Critical Temp. (Tc): 150 K\n• Aggregation State:\n  T > Tc -> Classical Thermal Gas\n  T <= Tc -> Quantum Condensate\n• Confinement Potential:\n  Harmonic Well V(r) = 1/2 k r²",
-        txtTheory: "At high temperatures, atoms behave as classical spheres. As the system cools, their wave nature emerges: the De Broglie wavelength (λ_dB = h/p) expands.\n\nBelow 150 K, individual wavefunctions overlap macroscopically, losing identity and constructively interfering into a single coherent quantum state (Superatom)."
+        txtTheory: "At high temperatures, atoms behave as classical spheres. As the system cools, their wave nature emerges: the De Broglie wavelength (λ_dB = h/p) expands.\n\nBelow 150 K, individual wavefunctions overlap macroscopically, losing identity and macroscopically occupying a single global quantum state (Superatom)."
     },
     fr: {
         title: "Lab de Condensation de Bose-Einstein",
@@ -46,7 +46,7 @@ const i18n = {
         sumData: "📊 Panneau de Données",
         sumTheory: "🔬 Explications",
         txtData: "• Masse Atomique: 1.0 u\n• Temp. Critique (Tc): 150 K\n• État d'Agrégation:\n  T > Tc -> Gaz Thermique Classique\n  T <= Tc -> Condensat Quantique\n• Potentiel de Confinement:\n  Puits Harmonique V(r) = 1/2 k r²",
-        txtTheory: "À haute température, les atomes agissent comme des sphères classiques. En refroidissant, leur nature ondulatoire émerge: la longueur d'onde de De Broglie (λ_dB = h/p) s'étend.\n\nSous 150 K, les fonctions d'onde se chevauchent, interférant constructivement en un seul état quantique global (Superatome)."
+        txtTheory: "À haute température, les atomes agissent comme des sphères classiques. En refroidissant, leur nature ondulatoire émerge: la longueur d'onde de De Broglie (λ_dB = h/p) s'étend.\n\nSous 150 K, les fonctions d'onde se chevauchent, perdant leur identité et occupant de façon macroscopique un seul état quantique global (Superatome)."
     }
 };
 
@@ -58,6 +58,21 @@ function condensedFractionPercent(T, tc = TC) {
     if (!(T < tc)) return 0;
     const ratio = Math.max(T, 0) / tc;
     return Math.floor((1 - Math.pow(ratio, 2)) * 100);
+}
+
+// Paso fijo: devuelve cuantos pasos de simulacion toca ejecutar en este fotograma,
+// de modo que la animacion avance igual en pantallas de 60, 120 o 144 Hz.
+function createFixedStepper(stepMs = 1000 / 60, maxSteps = 5) {
+    let last = null;
+    let acc = 0;
+    return function stepsFor(now) {
+        if (last === null) { last = now; return 0; }
+        acc += Math.min(now - last, 250);
+        last = now;
+        let n = Math.floor(acc / stepMs);
+        if (n > maxSteps) { n = maxSteps; acc = 0; } else { acc -= n * stepMs; }
+        return n;
+    };
 }
 
 class QuantumParticle {
@@ -228,6 +243,8 @@ class BoseEinsteinSimulation {
 function updateUIStrings() {
     const strings = i18n[currentLang];
     document.getElementById('mainTitle').textContent = strings.title;
+    document.documentElement.lang = currentLang;
+    document.title = strings.title;
     document.getElementById('lblViewClassic').textContent = strings.vClassic;
     document.getElementById('lblViewAnalysis').textContent = strings.vAnalysis;
     document.getElementById('sumData').textContent = strings.sumData;
@@ -256,9 +273,16 @@ if (typeof window !== 'undefined') {
             langSelect.value = currentLang; updateUIStrings();
             langSelect.addEventListener('change', (e) => { currentLang = e.target.value; updateUIStrings(); });
         }
-        function frame() { if (sim) sim.step(); requestAnimationFrame(frame); }
-        frame();
+        const stepsFor = createFixedStepper();
+        function frame(now) {
+            if (sim) {
+                const n = stepsFor(now);
+                for (let i = 0; i < n; i++) sim.step();
+            }
+            requestAnimationFrame(frame);
+        }
+        requestAnimationFrame(frame);
     });
 } else {
-    module.exports = { QuantumParticle, QUANTUM_H, ATOMIC_MASS, BOLTZMANN_K, TC, condensedFractionPercent };
+    module.exports = { QuantumParticle, QUANTUM_H, ATOMIC_MASS, BOLTZMANN_K, TC, condensedFractionPercent, createFixedStepper };
 }
