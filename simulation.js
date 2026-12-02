@@ -3,134 +3,247 @@ SPDX-FileCopyrightText: 2026 Pedro Sordo Martínez <amurlaniakea@gmail.com>
 SPDX-License-Identifier: AGPL-3.0-or-later
 */
 
-const QUANTUM_H = 6.626;
-const ATOMIC_MASS = 1.0;
+const QUANTUM_H = 6.626;      
+const ATOMIC_MASS = 1.0;      
+const BOLTZMANN_K = 1.0;      
+const TC = 150;               
+
+const i18n = {
+    es: {
+        title: "Laboratorio de Condensación Bose-Einstein",
+        tempLabel: "Temperatura (T):",
+        avgLambda: "λ_dB Promedio:",
+        condensedFraction: "Fracción Condensada:",
+        distTitle: "Distribución de Velocidades f(v)",
+        vClassic: "1. Vista Macroscópica Clásica (Nubes de De Broglie)",
+        vAnalysis: "2. Análisis Cuántico Avanzado (Segregación de Fase y Momentos)"
+    },
+    en: {
+        title: "Bose-Einstein Condensation Lab",
+        tempLabel: "Temperature (T):",
+        avgLambda: "Average λ_dB:",
+        condensedFraction: "Condensed Fraction:",
+        distTitle: "Velocity Distribution f(v)",
+        vClassic: "1. Classical Macroscopic View (De Broglie Clouds)",
+        vAnalysis: "2. Advanced Quantum Analysis (Phase Segregation & Momenta)"
+    },
+    fr: {
+        title: "Lab de Condensation de Bose-Einstein",
+        tempLabel: "Température (T):",
+        avgLambda: "λ_dB Moyenne:",
+        condensedFraction: "Fraction Condensée:",
+        distTitle: "Distribution de Vitesses f(v)",
+        vClassic: "1. Vue Macroscopique Classique (Nuages de De Broglie)",
+        vAnalysis: "2. Analyse Quantique Avancée (Ségrégation de Phase et Moments)"
+    }
+};
+
+let currentLang = 'es';
 
 class QuantumParticle {
     constructor(w, h) {
-        this.x = w / 2 + (Math.random() - 0.5) * 100;
-        this.y = h / 2 + (Math.random() - 0.5) * 100;
+        this.w = w;
+        this.h = h;
+        this.resetPosition();
         this.vx = 0;
         this.vy = 0;
         this.lambda = 0;
+        this.isCondensed = false;
     }
 
-    updateVelocity(T) {
-        const speedScale = Math.sqrt(T) * 0.15;
+    resetPosition() {
         const angle = Math.random() * Math.PI * 2;
-        const r = Math.sqrt(-2 * Math.log(Math.random() || 1)) * speedScale;
-        this.vx = Math.cos(angle) * r;
-        this.vy = Math.sin(angle) * r;
-        
-        const v = Math.sqrt(this.vx * this.vx + this.vy * this.vy) || 0.01;
-        this.lambda = QUANTUM_H / (ATOMIC_MASS * v);
+        const r = Math.sqrt(-2 * Math.log(Math.random() || 1)) * 40;
+        this.x = this.w / 2 + Math.cos(angle) * r;
+        this.y = this.h / 2 + Math.sin(angle) * r;
     }
 
-    move(w, h) {
+    updatePhysics(T, condensedFraction) {
+        this.isCondensed = (Math.random() * 100) < condensedFraction;
+        if (this.isCondensed) {
+            this.vx = (Math.random() - 0.5) * 0.1;
+            this.vy = (Math.random() - 0.5) * 0.1;
+            this.lambda = 50.0; 
+        } else {
+            const sigma = Math.sqrt(BOLTZMANN_K * T / ATOMIC_MASS) * 0.5;
+            const angle = Math.random() * Math.PI * 2;
+            const r = Math.sqrt(-2 * Math.log(Math.random() || 1)) * sigma;
+            this.vx = Math.cos(angle) * r;
+            this.vy = Math.sin(angle) * r;
+            const v = Math.sqrt(this.vx * this.vx + this.vy * this.vy) || 0.01;
+            this.lambda = Math.min(45, QUANTUM_H / (ATOMIC_MASS * v));
+        }
+    }
+
+    move() {
         this.x += this.vx;
         this.y += this.vy;
-        const k = 0.005; 
-        this.vx -= k * (this.x - w / 2);
-        this.vy -= k * (this.y - h / 2);
+        const kArmonico = 0.008;
+        this.vx -= kArmonico * (this.x - this.w / 2);
+        this.vy -= kArmonico * (this.y - this.h / 2);
     }
 }
 
 class BoseEinsteinSimulation {
-    constructor(canvasId) {
-        this.canvas = document.getElementById(canvasId);
+    constructor(simCanvasId, macroCanvasId, chartCanvasId) {
+        this.canvas = document.getElementById(simCanvasId);
+        this.macroCanvas = document.getElementById(macroCanvasId);
+        this.chartCanvas = document.getElementById(chartCanvasId);
         if (!this.canvas) return;
+        
         this.ctx = this.canvas.getContext('2d');
+        this.mCtx = this.macroCanvas ? this.macroCanvas.getContext('2d') : null;
+        
         this.width = this.canvas.width;
         this.height = this.canvas.height;
+        
         this.particles = [];
-        this.numParticles = 120;
+        this.numParticles = 140;
         this.temperature = 300;
+        this.condensedFraction = 0;
         this.init();
     }
 
     init() {
         this.particles = [];
         for (let i = 0; i < this.numParticles; i++) {
-            const p = new QuantumParticle(this.width, this.height);
-            p.updateVelocity(this.temperature);
-            this.particles.push(p);
+            this.particles.push(new QuantumParticle(this.width, this.height));
         }
+        this.recalculateThermodynamics();
+    }
+
+    recalculateThermodynamics() {
+        if (this.temperature < TC) {
+            this.condensedFraction = Math.floor((1 - Math.pow(this.temperature / TC, 2)) * 100);
+        } else {
+            this.condensedFraction = 0;
+        }
+        this.particles.forEach(p => p.updatePhysics(this.temperature, this.condensedFraction));
     }
 
     setTemperature(T) {
         this.temperature = T;
-        this.particles.forEach(p => p.updateVelocity(T));
+        this.recalculateThermodynamics();
     }
 
     step() {
-        this.ctx.fillStyle = 'rgba(2, 6, 23, 0.3)';
+        // 1. Renderizar Vista Macroscópica Clásica Original (Aditiva)
+        this.ctx.fillStyle = 'rgba(2, 6, 23, 0.25)';
         this.ctx.fillRect(0, 0, this.width, this.height);
 
         let totalLambda = 0;
-        let condensedCount = 0;
-
         this.particles.forEach(p => {
-            p.move(this.width, this.height);
+            p.move();
             totalLambda += p.lambda;
-
-            let radius = p.lambda * 1.5;
-            if (this.temperature < 40) {
-                radius *= 2.5; 
-            }
-
-            if (radius > 45) {
-                condensedCount++;
-            }
-
-            const grad = this.ctx.createRadialGradient(p.x, p.y, 1, p.x, p.y, radius);
-            if (this.temperature < 50) {
-                grad.addColorStop(0, 'rgba(56, 189, 248, 0.4)');
-                grad.addColorStop(0.5, 'rgba(34, 197, 94, 0.15)');
-                grad.addColorStop(1, 'rgba(0, 0, 0, 0)');
-            } else {
-                grad.addColorStop(0, 'rgba(34, 197, 94, 0.5)');
-                grad.addColorStop(1, 'rgba(0, 0, 0, 0)');
-            }
-
+            const radius = p.lambda * 1.5;
+            const grad = this.ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, radius);
+            grad.addColorStop(0, 'rgba(34, 197, 94, 0.4)');
+            grad.addColorStop(1, 'rgba(0, 0, 0, 0)');
             this.ctx.fillStyle = grad;
-            this.ctx.beginPath();
-            this.ctx.arc(p.x, p.y, radius, 0, Math.PI * 2);
-            this.ctx.fill();
-
+            this.ctx.beginPath(); this.ctx.arc(p.x, p.y, radius, 0, Math.PI * 2); this.ctx.fill();
             this.ctx.fillStyle = '#22c55e';
             this.ctx.fillRect(p.x - 1, p.y - 1, 2, 2);
         });
 
-        const avgLambda = totalLambda / this.numParticles;
-        const condensedFraction = Math.min(100, Math.floor((condensedCount / this.numParticles) * 100));
+        // 2. Renderizar Nueva Vista de Segregación Cuántica
+        if (this.mCtx) {
+            const mw = this.macroCanvas.width;
+            const mh = this.macroCanvas.height;
+            this.mCtx.fillStyle = 'rgba(2, 6, 23, 0.25)';
+            this.mCtx.fillRect(0, 0, mw, mh);
+            this.particles.forEach(p => {
+                const mx = p.x * (mw / this.width);
+                const my = p.y * (mh / this.height);
+                const radius = p.lambda * 1.0;
+                const grad = this.mCtx.createRadialGradient(mx, my, 0, mx, my, radius);
+                if (p.isCondensed) {
+                    grad.addColorStop(0, 'rgba(56, 189, 248, 0.5)');
+                    grad.addColorStop(1, 'rgba(0, 0, 0, 0)');
+                } else {
+                    grad.addColorStop(0, 'rgba(34, 197, 94, 0.3)');
+                    grad.addColorStop(1, 'rgba(0, 0, 0, 0)');
+                }
+                this.mCtx.fillStyle = grad;
+                this.mCtx.beginPath(); this.mCtx.arc(mx, my, radius, 0, Math.PI * 2); this.mCtx.fill();
+                this.mCtx.fillStyle = p.isCondensed ? '#38bdf8' : '#22c55e';
+                this.mCtx.fillRect(mx - 1, my - 1, 2, 2);
+            });
+        }
 
+        const avgLambda = totalLambda / this.numParticles;
         const lblLambda = document.getElementById('statLambda');
         const lblFraction = document.getElementById('statFraction');
         if (lblLambda) lblLambda.textContent = avgLambda.toFixed(2);
-        if (lblFraction) lblFraction.textContent = condensedFraction;
+        if (lblFraction) lblFraction.textContent = this.condensedFraction;
+
+        this.renderVelocityChart();
     }
+
+    renderVelocityChart() {
+        if (!this.chartCanvas) return;
+        const ctx = this.chartCanvas.getContext('2d');
+        const w = this.chartCanvas.width;
+        const h = this.chartCanvas.height;
+        ctx.fillStyle = '#020617';
+        ctx.fillRect(0, 0, w, h);
+        ctx.strokeStyle = '#334155';
+        ctx.lineWidth = 1;
+        ctx.beginPath(); ctx.moveTo(30, 10); ctx.lineTo(30, h - 20); ctx.lineTo(w - 10, h - 20); ctx.stroke();
+
+        const numBins = 25;
+        const bins = new Array(numBins).fill(0);
+        this.particles.forEach(p => {
+            const v = Math.sqrt(p.vx * p.vx + p.vy * p.vy);
+            const binIndex = Math.min(numBins - 1, Math.floor((v / 12.0) * numBins));
+            bins[binIndex]++;
+        });
+
+        ctx.strokeStyle = this.temperature < TC ? '#38bdf8' : '#22c55e';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        const cw = w - 40; const ch = h - 30; const max = Math.max(...bins, 1);
+        bins.forEach((count, i) => {
+            const x = 30 + (i * (cw / numBins));
+            const y = (h - 20) - (count / max) * ch;
+            if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        });
+        ctx.stroke();
+
+        ctx.fillStyle = '#64748b'; ctx.font = '9px monospace';
+        ctx.fillText(i18n[currentLang].distTitle, 40, 20);
+    }
+}
+
+function updateUIStrings() {
+    const strings = i18n[currentLang];
+    document.getElementById('mainTitle').textContent = strings.title;
+    document.getElementById('lblViewClassic').textContent = strings.vClassic;
+    document.getElementById('lblViewAnalysis').textContent = strings.vAnalysis;
+    const tempVal = document.getElementById('tempVal')?.textContent || '300';
+    document.getElementById('lblTemp').innerHTML = `${strings.tempLabel} <span id="tempVal">${tempVal}</span> K`;
+    document.getElementById('lblStatLambda').innerHTML = `${strings.avgLambda} <span id="statLambda" class="stat-val">0.00</span> nm`;
+    document.getElementById('lblStatFraction').innerHTML = `${strings.condensedFraction} <span id="statFraction" class="stat-val">0</span> %`;
 }
 
 if (typeof window !== 'undefined') {
     window.addEventListener('DOMContentLoaded', () => {
-        const sim = new BoseEinsteinSimulation('simCanvas');
+        const sim = new BoseEinsteinSimulation('simCanvas', 'macroCanvas', 'chartCanvas');
         const slider = document.getElementById('tempSlider');
-        const val = document.getElementById('tempVal');
-
-        if (slider && val) {
+        const langSelect = document.getElementById('langSelect');
+        if (slider) {
             slider.addEventListener('input', (e) => {
                 const T = parseInt(e.target.value, 10);
-                val.textContent = T;
+                document.getElementById('tempVal').textContent = T;
                 sim.setTemperature(T);
             });
         }
-
-        function frame() {
-            if (sim) sim.step();
-            requestAnimationFrame(frame);
+        if (langSelect) {
+            langSelect.value = currentLang; updateUIStrings();
+            langSelect.addEventListener('change', (e) => { currentLang = e.target.value; updateUIStrings(); });
         }
+        function frame() { if (sim) sim.step(); requestAnimationFrame(frame); }
         frame();
     });
 } else {
-    module.exports = { QuantumParticle, QUANTUM_H, ATOMIC_MASS };
+    module.exports = { QuantumParticle, QUANTUM_H, ATOMIC_MASS, TC };
 }
