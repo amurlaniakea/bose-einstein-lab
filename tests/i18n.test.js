@@ -43,3 +43,17 @@ test('index.html: las ecuaciones van en MathML dentro de un <details> plegado', 
     const mathCount = (html.match(/<math /g) || []).length;
     assert.ok(mathCount >= 7, `se esperaban >= 7 fórmulas MathML, hay ${mathCount}`);
 });
+
+test('aviso del repositorio gemelo: ya no dice «en preparación» y enlaza con la URL completa', () => {
+    for (const lang of Object.keys(i18n)) {
+        assert.doesNotMatch(i18n[lang].eqScope, /preparaci|preparation|préparation/i, `${lang}.eqScope`);
+        assert.match(i18n[lang].eqScope, /gross-pitaevskii-lab/, `${lang}.eqScope`);
+    }
+    const root = path.join(__dirname, '..');
+    const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+    const readme = fs.readFileSync(path.join(root, 'README.md'), 'utf8');
+    assert.match(html, /href="https:\/\/github\.com\/amurlaniakea\/gross-pitaevskii-lab"/);
+    assert.match(readme, /\]\(https:\/\/github\.com\/amurlaniakea\/gross-pitaevskii-lab\)/);
+    assert.match(readme, /\]\(https:\/\/amurlaniakea\.github\.io\/gross-pitaevskii-lab\/\)/);
+    assert.doesNotMatch(readme, /en preparación/);
+});

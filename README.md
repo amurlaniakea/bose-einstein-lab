@@ -4,6 +4,8 @@
 
 > «Tecnósfera al servicio de la Biósfera.» — «La Paz Es El Camino.»
 
+> **Repositorio gemelo:** [gross-pitaevskii-lab](https://github.com/amurlaniakea/gross-pitaevskii-lab), simulador dinámico de la ecuación de Gross-Pitaevskii 2D con vórtices cuantizados, expansión libre e interferencia.
+
 Laboratorio educativo e interactivo diseñado para visualizar la transición de fase cuántica de un gas de bosones hacia un Condensado de Bose-Einstein (BEC) utilizando paquetes de onda de De Broglie, desarrollado con cero dependencias externas (0-deps).
 
 ## 🚀 Demostración en Vivo
@@ -49,9 +51,9 @@ $$
 
 Junto con la relación de De Broglie de la sección anterior, esas son todas las ecuaciones que se calculan. La página las muestra también en recuadros propios, y el panel «Espacio interestelar vs BEC» usa además, solo como referencia, el criterio general de condensación $n\lambda_T^3 \geq 2.612$ con $\lambda_T = h / \sqrt{2\pi m k_B T}$.
 
-### Las que NO usa (repositorio gemelo, en preparación)
+### Las que NO usa (están en el repositorio gemelo)
 
-Un simulador dinámico aparte, pensado para resolver la **ecuación de Gross-Pitaevskii** y mostrar **vórtices cuantizados**, vivirá en un repositorio gemelo. Este laboratorio se queda como visualización didáctica y no las incorpora:
+Un simulador dinámico aparte resuelve la **ecuación de Gross-Pitaevskii** y muestra **vórtices cuantizados**: [gross-pitaevskii-lab](https://github.com/amurlaniakea/gross-pitaevskii-lab) ([demo](https://amurlaniakea.github.io/gross-pitaevskii-lab/)), en unidades adimensionales ($\hbar = m = \omega = 1$, donde la circulación es $2\pi n$). Este laboratorio se queda como visualización didáctica y no las incorpora:
 
 $$
 i\hbar \frac{\partial \psi}{\partial t} = \left( -\frac{\hbar^2}{2m}\nabla^2 + V_{ext}(r) + g|\psi|^2 \right)\psi
